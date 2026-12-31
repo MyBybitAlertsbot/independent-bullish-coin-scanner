@@ -31,7 +31,8 @@ def api_get(path, params):
     for attempt in range(4):
         try:
             response = session.get(url, params=params, timeout=25)
-            response.raise_for_status()
+            if response.status_code == 403:
+    print("BYBIT 403 RESPONSE:", response.text[:1000])
             data = response.json()
 
             if data.get("retCode") != 0:
