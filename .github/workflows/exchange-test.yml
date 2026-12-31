@@ -1,0 +1,39 @@
+name: Binance and Bybit Connection Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-exchanges:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test Binance Spot API
+        run: |
+          python - <<'PY'
+          import requests
+
+          url = "https://api.binance.com/api/v3/ping"
+
+          try:
+              response = requests.get(url, timeout=20)
+              print("BINANCE STATUS:", response.status_code)
+              print("BINANCE RESPONSE:", response.text[:500])
+          except Exception as error:
+              print("BINANCE ERROR:", error)
+          PY
+
+      - name: Test Bybit Spot API
+        run: |
+          python - <<'PY'
+          import requests
+
+          url = "https://api.bybit.com/v5/market/time"
+
+          try:
+              response = requests.get(url, timeout=20)
+              print("BYBIT STATUS:", response.status_code)
+              print("BYBIT RESPONSE:", response.text[:500])
+          except Exception as error:
+              print("BYBIT ERROR:", error)
+          PY
