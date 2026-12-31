@@ -6,7 +6,7 @@ import requests
 import numpy as np
 from datetime import datetime, timezone
 
-BASE_URL = "https://api.bybit.com"
+BASE_URL = BASE_URL = "https://api.bytick.com"
 CATEGORY = "spot"
 QUOTE = "USDT"
 
